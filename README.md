@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Analytics (GA4)
+
+Google Analytics 4 is loaded via `gtag` in `src/app/layout.js`, using the
+Measurement ID in `NEXT_PUBLIC_GA_ID`. The `gtag('config', …)` call fires a
+**page_view** on load.
+
+One custom event, **`ai_feature_used`**, fires from the client
+(`src/components/CommandBar.js`) the moment an AI chat command successfully
+performs at least one inventory action. Params are non-personal only:
+`actions_count` (number) and `success` (boolean) — never the typed text, snack
+names, or any PII.
+
+### Verify it's working
+
+1. Make sure `NEXT_PUBLIC_GA_ID` is set (locally in `.env.local`, or in Vercel
+   for the deployed site), then load the app.
+2. In Google Analytics, open **Reports → Realtime** (or **Admin → DebugView**).
+3. Loading the page should show **1 active user** and a **page_view** event.
+4. In the app, send a chat command that changes inventory (e.g. *"add 5 Bamba"*).
+   Within a few seconds an **`ai_feature_used`** event appears in Realtime; click
+   it to confirm the `actions_count` / `success` params (no personal data).
+
+> Tip: DebugView only shows your own session when debug mode is on. The simplest
+> path is Realtime, which shows events from any visitor within ~30 minutes.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
