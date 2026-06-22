@@ -3,13 +3,13 @@ import * as actions from './actions';
 
 // =====================================================================
 // SnackFlow's single AI capability: natural language -> inventory actions,
-// via Gemini gemini-1.5-flash function calling.
+// via Gemini gemini-2.5-flash function calling.
 // The function declarations below mirror the REAL functions in actions.js
 // 1:1 (single source of truth — no business logic is duplicated here; this
 // module only describes the functions to the model and dispatches to them).
 // =====================================================================
 
-export const MODEL = 'gemini-1.5-flash';
+export const MODEL = 'gemini-2.5-flash';
 
 // ---- System prompt (documented for the Phase 5 memo) ----------------
 // Technique(s): role prompting + explicit constraints + light interpretation
