@@ -30,6 +30,16 @@ export default function CommandBar({ onApplied }) {
     const t = input.trim();
     if (!t) return;
 
+    // GA4 custom event: the user TRIED a command. Fired here — after the
+    // empty-text and in-flight guards, before the request goes out — so it
+    // counts every genuine attempt regardless of what the AI does next.
+    // This is the middle of the funnel: page_view -> command_submitted ->
+    // ai_feature_used (which still fires only on a successful action).
+    // Deliberately NO params: never the typed text, snack names, or any PII.
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "command_submitted");
+    }
+
     inFlight.current = true;
     setBusy(true);
     setMessages((m) => [...m, { id: nextId(), role: "user", text: t }]);
